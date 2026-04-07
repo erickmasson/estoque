@@ -20,7 +20,7 @@ public class MovementService {
     }
 
     @Transactional
-    public Object insert(Movement obj){
+    public Movement insert(Movement obj){
         return repository.save(obj);
     }
 }

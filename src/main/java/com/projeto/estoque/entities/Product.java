@@ -73,11 +73,11 @@ public class Product {
         this.valor = valor;
     }
 
-    public List<Movement> getTransactionList() {
+    public List<Movement> getMovementList() {
         return movementList;
     }
 
-    public void setTransactionList(List<Movement> movementList) {
+    public void setMovementList(List<Movement> movementList) {
         this.movementList = movementList;
     }
 

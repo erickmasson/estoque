@@ -13,4 +13,6 @@ public interface ProductRepository extends JpaRepository<Product, Long> {
             "(SELECT COALESCE(SUM(m.quantidade), 0) FROM Movement m WHERE m.produto = p AND m.tipo_movimento = 1)) " +
             "< p.quantidade_minima")
     List<Product> findProductsWithLowStock();
+
+    List<Product> findByDescriptionContainingIgnoreCase(String descricao);
 }
