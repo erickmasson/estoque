@@ -17,21 +17,20 @@ public class Product {
     private String descricao;
     private Integer quantidade_minima;
     private Timestamp data_cadastro;
-    private Number valor;
+    private Double valor;
 
     @OneToMany(mappedBy = "produto")
-    private List<Transaction> transactionList = new ArrayList<>();
+    private List<Movement> movementList = new ArrayList<>();
 
     public Product() {
     }
 
-    public Product(Long id, String descricao, Integer quantidade_minima, Timestamp data_cadastro, Number valor, List<Transaction> transactionList) {
+    public Product(Long id, String descricao, Integer quantidade_minima, Timestamp data_cadastro, Double valor) {
         this.id = id;
         this.descricao = descricao;
         this.quantidade_minima = quantidade_minima;
         this.data_cadastro = data_cadastro;
         this.valor = valor;
-        this.transactionList = transactionList;
     }
 
     public Long getId() {
@@ -66,20 +65,20 @@ public class Product {
         this.data_cadastro = data_cadastro;
     }
 
-    public Number getValor() {
+    public Double getValor() {
         return valor;
     }
 
-    public void setValor(Number valor) {
+    public void setValor(Double valor) {
         this.valor = valor;
     }
 
-    public List<Transaction> getTransactionList() {
-        return transactionList;
+    public List<Movement> getTransactionList() {
+        return movementList;
     }
 
-    public void setTransactionList(List<Transaction> transactionList) {
-        this.transactionList = transactionList;
+    public void setTransactionList(List<Movement> movementList) {
+        this.movementList = movementList;
     }
 
     @Override
