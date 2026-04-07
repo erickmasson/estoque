@@ -1,5 +1,6 @@
 package com.projeto.estoque.controllers;
 
+import com.projeto.estoque.dto.MovementDTO;
 import com.projeto.estoque.entities.Movement;
 import com.projeto.estoque.services.MovementService;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -17,11 +18,11 @@ public class MovementController {
     private MovementService service;
 
     @PostMapping
-    public ResponseEntity<Movement> insert(@RequestBody Movement obj) {
+    public ResponseEntity<MovementDTO> insert(@RequestBody Movement obj) {
         obj = service.insert(obj);
         URI uri = ServletUriComponentsBuilder.fromCurrentRequest().path("/{id}")
                 .buildAndExpand(obj.getId()).toUri();
 
-        return ResponseEntity.created(uri).body(obj);
+        return ResponseEntity.created(uri).body(new MovementDTO(obj));
     }
 }

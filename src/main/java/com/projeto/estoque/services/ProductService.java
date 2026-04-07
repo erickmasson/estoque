@@ -2,11 +2,10 @@ package com.projeto.estoque.services;
 
 import com.projeto.estoque.entities.Product;
 import com.projeto.estoque.repositories.ProductRepository;
+import com.projeto.estoque.services.exceptions.ResourceNotFoundException;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.RequestParam;
 
 import java.util.List;
 import java.util.Optional;
@@ -25,7 +24,7 @@ public class ProductService {
     @Transactional(readOnly = true)
     public Product findById(Long id){
         Optional<Product> obj = repository.findById(id);
-        return obj.orElseThrow(() -> new RuntimeException("Produto não encontrado"));
+        return obj.orElseThrow(() -> new ResourceNotFoundException(id));
     }
 
     @Transactional
